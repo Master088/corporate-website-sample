@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { cursor: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #FAF7F2;
+    color: #0A0A0A;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+}
+
+@layer components {
+  .section-tag {
+    @apply font-mono text-[11px] tracking-[0.25em] uppercase text-gold mb-5;
+  }
+  .section-title {
+    @apply font-display font-light leading-[1.05] tracking-tight;
+    font-size: clamp(38px, 5vw, 68px);
+  }
+  .divider {
+    @apply w-14 h-px bg-gold my-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-3 bg-gold text-ink text-[11px] tracking-[0.18em] uppercase font-medium px-8 py-4 transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 border border-bone/30 text-bone text-[11px] tracking-[0.18em] uppercase px-8 py-4 transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+  .nav-link {
+    @apply text-[12px] tracking-[0.1em] uppercase transition-colors duration-200 relative;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 w-0 h-px bg-gold transition-all duration-300;
+  }
+  .nav-link:hover::after { @apply w-full; }
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
