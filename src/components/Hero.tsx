@@ -32,7 +32,7 @@ export function Hero() {
         className="absolute right-10 top-1/2 -translate-y-1/2 font-mono font-bold text-gold/[0.04] select-none pointer-events-none hidden lg:block"
         style={{ fontSize: '22vw', lineHeight: 1 }}
       >
-        2025
+        2026
       </div>
 
       {/* Content */}
